@@ -1,0 +1,12 @@
+Options -Indexes
+ErrorDocument 404 /404.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^includes(/|$) - [F,L]
+    RewriteRule ^(database\.sql|README\.txt|colors\.txt)$ - [F,L]
+</IfModule>
+
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
